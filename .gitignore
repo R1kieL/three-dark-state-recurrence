@@ -1,0 +1,11 @@
+/RESEARCH_MEMORY.md
+/SESSION_NOTES.md
+/SESSION_ARCHIVE.md
+/.venv/
+/.mplconfig/
+__pycache__/
+*.py[cod]
+*.aux
+*.log
+*.out
+*.xdv

@@ -1,0 +1,483 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23mm,right=23mm,top=20mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal!65!black,citecolor=teal!65!black,urlcolor=teal!65!black]{hyperref}
+\hypersetup{pdftitle={Finite-window quantum recurrence near a three-dark-state resonance},pdfauthor={}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Finite-window quantum recurrence\\[2pt]
+near a three-dark-state resonance\par}
+\vspace{4pt}{\small Working manuscript \(\cdot\) 8 December 2026}
+\end{center}
+
+\begin{abstract}
+When eigenphases of a periodically monitored unitary merge, the infinite-window
+mean return count drops by the number of new dark states. We determine how a
+finite observation window resolves a drop by three. There is one positive
+decay rate per shrinking angular gap. For a run of at most \(T\) attempts,
+the three deficits in the restarted mean add as \(e^{-T\Gamma_a}\). In the
+mean conditioned on success they add as \((1+T\Gamma_a)e^{-T\Gamma_a}\).
+The first-detection amplitude retains all three complex phases. The rates
+and phases follow from real interlacing equations, even when the gaps shrink
+on different scales or at different points on the circle. A linearly split
+quartet has a half width proportional to \(T^{-1/2}\). A quartet splitting
+first into two pairs and then within each pair develops a plateau at two
+attempts and an overall half width proportional to \(T^{-1/4}\). We also
+compute the first oscillatory correction to the conditional mean.
+\end{abstract}
+
+\section{What a finite measurement record resolves}
+Prepare a finite-dimensional system in \(\ket d\). Apply \(U\), measure
+\(D=\ket d\bra d\), and stop at the first success. After a negative result
+the projector is \(Q=I-D\). If the experiment ends a run after \(T\)
+unsuccessful attempts, one can either retain successful runs or restart
+from \(\ket d\) and count every attempt. Detector preparation and reset
+take zero attempts in this convention. The two means have different
+resonance widths.
+
+For a cyclic return state the infinite-window mean counts the distinct
+eigenphases of \(U\) having nonzero detector weight~\cite{grunbaum,sinkovicz}.
+Yin et al.\ established a one-mode finite-window law at a unit drop of this
+integer and identified higher drops as an open direction~\cite{restart,resonances}.
+The pole description of large return fluctuations is due to Yin et
+al.~\cite{fluct}. Thiel and Kessler derived the multimode long-time amplitude
+and moment asymptotics in the Zeno limit of a fixed Hamiltonian~\cite{zeno}.
+Wang, Yin and Barkai analyzed interference at a drop by two~\cite{interference}.
+Here the observables are the two finite-window means and the resolved
+first-click signal at a drop by three. The gap formula below permits different
+closing rates and spectator phases. In the special case of a single linearly
+split cluster its leading frequency and rate equations recover the Zeno result.
+
+Let \(N\) be the first detection attempt, \(\varphi_n\) its amplitude,
+\(F_n=|\varphi_n|^2\) its probability and \(S_n=\Prb(N>n)\).
+Write \(R_T\) for the mean total count with restart and \(K_T\) for
+\(\E[N\mid N\le T]\). Summing over a run and then renewing gives, when
+\(S_T<1\),
+\begin{equation}
+ R_T=\frac{\sum_{n=0}^{T-1}S_n}{1-S_T},\qquad
+ K_T=R_T-\frac{T S_T}{1-S_T}.
+ \label{eq:means}
+\end{equation}
+Work in the cyclic space spanned by the detector components of the
+distinct eigenspaces before the collision. Write \(w\) for its dimension.
+In its eigenbasis \(U=\operatorname{diag}(e^{-\ii\theta_j})\), and choose
+the basis phases so that \(d_j=\sqrt{p_j}\) with \(p_j>0,\ \sum p_j=1\).
+Permanently coincident phases are combined before this reduction.
+
+\section{Three rates from real angles}
+Assume that along a sequence of unitaries the \(w\) distinct angles converge
+to \(w-3\) distinct angles modulo \(2\pi\), and the weights converge to
+positive limits. There are three shrinking gaps between consecutive angles
+on the circle. The nonsingleton clusters have sizes \(4\), \(3+2\), or
+\(2+2+2\). Label the shrinking gaps by \(a=1,2,3\), and write \(g_a\)
+for their angular lengths. In each open gap let \(\psi_a\) be the real
+root specified by
+\begin{equation}
+ L(\psi_a)=0,\qquad
+ L(\psi)=\sum_j p_j\cot\frac{\theta_j-\psi}{2},\qquad
+ \Gamma_a=\frac{2}{L'(\psi_a)}
+   =\frac{4}{\sum_j p_j\csc^2[(\theta_j-\psi_a)/2]}.
+ \label{eq:angular}
+\end{equation}
+The field increases from minus to plus infinity across the gap. Its real
+root is unique. All phases, including spectators, enter \eqref{eq:angular}.
+
+\begin{theorem}\label{thm:main}
+Along every joint limit in which the three gaps shrink and \(T\to\infty\),
+put \(x_a=T\Gamma_a\). Then
+\begin{align}
+ R_T&=w-\sum_{a=1}^3e^{-x_a}+o(1),\label{eq:R}\\
+ K_T&=w-\sum_{a=1}^3(1+x_a)e^{-x_a}+o(1).\label{eq:K}
+\end{align}
+The \(x_a\) may tend to zero, stay finite, or diverge independently.
+For \(n\to\infty\) in the same spectral limit, the resolved amplitude obeys
+\begin{equation}
+ \varphi_n=-\sum_{a=1}^3\Gamma_a\,
+            e^{-\ii n\psi_a-n\Gamma_a/2}+o(n^{-1}).
+ \label{eq:wave}
+\end{equation}
+This is an absolute amplitude estimate, including near a destructive
+interference minimum. The untruncated variance satisfies
+\begin{equation}
+ \operatorname{Var}N\ \sim\ 2\sum_{a=1}^3\Gamma_a^{-1}.
+ \label{eq:variance}
+\end{equation}
+\end{theorem}
+
+The three complex terms in \eqref{eq:wave} interfere in \(F_n\). In the
+restarted mean each unresolved mode removes one unit. A mode with
+\(T\Gamma_a\gg1\) restores that unit. This allows intermediate integer
+plateaux if different gaps close sufficiently far apart in scale.
+The proof below also works with any fixed number of shrinking gaps.
+
+\paragraph{Unitary interpretation of the rate.}
+The companion unitary \(U_\pi=(I-2D)U\) flips the detector phase after
+each free step. Its eigenangles interlace those of \(U\), a rank-one
+unitary perturbation~\cite{simon}. Directly, if
+\(U_\pi v=e^{-\ii\psi}v\), then
+\((U-e^{-\ii\psi})v=-2e^{-\ii\psi}d\langle d,v\rangle\).
+Taking the detector component gives \(L(\psi)=0\). For a unit eigenvector,
+taking the norm yields \(\Gamma=4|\langle d,v\rangle|^2\).
+Thus the input to the asymptotic formula can also be read off from an
+ordinary unitary eigensystem.
+
+\section{Proof of the finite-window law}
+On \(d^\perp\) use the compression \(C=QU|_{d^\perp}\), and let \(\eta=QUd\).
+The lower block row of the unitary gives \(\eta\eta^\dagger=I-CC^\dagger\).
+For \(n\ge1\) this implies the exact identities
+\begin{equation}
+ S_n=\norm{C^{n-1}\eta}^2=G_{n-1}-G_n,\qquad
+ G_n=\norm{C^n}_{\rm F}^2,\qquad
+ \sum_{n=0}^{T-1}S_n=w-G_{T-1}.
+ \label{eq:telescope}
+\end{equation}
+Here \(\norm{\cdot}_{\rm F}\) is the Frobenius norm and \(S_0=1\).
+For distinct phases the cyclic compression has spectral radius less than
+one, since a unit-modulus eigenvector would be an eigenvector of \(U\)
+orthogonal to \(d\). The limiting compression at a collision instead has
+a reducing three-dimensional dark space. In each merged eigenspace it
+consists of the vectors orthogonal to the detector component there.
+All remaining eigenvalues stay uniformly inside the circle. For their
+joint spectral projection \(P_{\rm f}\),
+\(\norm{C^nP_{\rm f}}\le M r^n\) for some \(r<1\) uniformly close to the
+collision. This follows by enclosing the fast eigenvalues with a circle
+of radius \(r\) in the resolvent integral. An orthonormal basis for
+\(d^\perp\) can be chosen continuously under the stated weight limit.
+
+\begin{lemma}\label{lem:pole}
+Each shrinking gap supplies one simple eigenvalue
+\(z_a=e^{-\ii\zeta_a}\) of the compression, with
+\[
+ \zeta_a=\psi_a-\ii\Gamma_a/2+O(g_a^3),\qquad
+ c g_a^2\le\Gamma_a\le C_0 g_a^2.
+\]
+The constants are uniform over the three gaps and independent of their
+relative sizes.
+\end{lemma}
+\begin{proof}
+At an interior eigenvalue \(z\), a right eigenvector is proportional to
+\((U-z)^{-1}d\). Its orthogonality to \(d\) gives
+\(\sum_jp_j/(e^{-\ii\theta_j}-z)=0\). Multiplying by \(z\) and using
+\((e^{-\ii u}-1)^{-1}=-1/2+(\ii/2)\cot(u/2)\) gives \(L(\zeta)=-\ii\).
+
+Write \(g\) for the gap and \(s,g-s\) for the distances of its real
+root to its two ends. At \(L=0\), the term at the left end has magnitude
+at least \(p_{\min}\cot(s/2)\), while the sum of all positive terms is
+at most \(\cot((g-s)/2)\). The reverse bound follows by exchanging the
+ends and the signs. For small \(g\) these inequalities put both distances
+between \(c_0 g\) and \(g\) for a fixed \(c_0>0\). All poles of the
+cotangent field are therefore at distance at least \(c_0g\).
+It follows that \(L'(\psi)\) is bounded above and below by positive
+constants times \(g^{-2}\), and \(L''=O(g^{-3})\) on a disk of radius
+\(O(g^2)\) about \(\psi\).
+
+The linearization of \(L+\ii\) vanishes at \(\psi-\ii/L'(\psi)\).
+On a circle of radius \(B g^3\) about that point the linear term has
+magnitude at least \(c B g\), whereas the quadratic remainder is \(O(g)\)
+with a bound independent of fixed \(B\) for sufficiently small \(g\).
+Choosing \(B\) large and applying Rouché's theorem proves the expansion
+and uniqueness inside this disk. Within one cluster, distinct real
+centers are separated by at least a
+constant times the sum of their gap lengths, and different clusters
+have a finite angular separation. These three roots exhaust the slow
+spectrum by continuity of the total dark spectral multiplicity.
+\end{proof}
+
+\paragraph{Summing the slow modes.}
+Let \(P_a\) be the spectral projection for \(z_a\), \(v_a\) a unit right
+eigenvector and \(\delta_a=1-|z_a|^2\sim\Gamma_a\).
+Unitarity gives
+\[
+ |\langle v_a,v_b\rangle|=
+ \frac{\sqrt{\delta_a\delta_b}}{|1-\overline z_a z_b|}\quad(a\ne b),
+ \qquad
+ \norm{P_a\eta}^2=\delta_a\norm{P_a}_{\rm F}^2 .
+\]
+The first identity follows from \(I-C^\dagger C=\ell^\dagger\ell\),
+where \(\ell(v)=\langle d,Uv\rangle\) on \(d^\perp\).
+The second follows from \(\eta\eta^\dagger=I-CC^\dagger\).
+The gap separation in Lemma~\ref{lem:pole} implies
+\(\langle v_a,v_b\rangle=o(1)\). The joint slow spectral projection
+converges to the orthogonal projection onto the limiting dark space.
+Within the slow space the Gram matrix of the \(v_a\) tends to the
+identity. Hence \(P_a-v_av_a^\dagger=o(1)\) in operator norm and
+\(\norm{P_a}_{\rm F}^2=1+o(1)\).
+
+Expanding \(C^{T-1}=\sum_a z_a^{T-1}P_a+C^{T-1}P_{\rm f}\) in
+\eqref{eq:telescope} now gives
+\[
+ G_{T-1}=\sum_a e^{-x_a}+o(1),\qquad
+ T S_T=\sum_a x_a e^{-x_a}+o(1).
+\]
+For the second identity the vectors \(P_a\eta\) have almost orthogonal
+directions and their scaled magnitudes
+\(\sqrt{T\delta_a}|z_a|^{T-1}\) are bounded. The fast remainder times
+\(\sqrt T\) vanishes. Replacing \(-\log|z_a|^2\) by
+\(\Gamma_a[1+O(g_a)]\) in these expressions costs \(o(1)\) uniformly
+even when \(x_a\to\infty\), by exponential decay. Substitution into
+\eqref{eq:means} proves \eqref{eq:R} and \eqref{eq:K}.
+
+For the variance, summation by parts using \eqref{eq:telescope} gives
+\(\operatorname{Var}N=w(1-w)+2\sum_{n\ge0}G_n\). The sum of each
+diagonal slow term is \(\norm{P_a}_{\rm F}^2/\delta_a\). Each mixed
+slow term has coefficient \(o(1)\) and a geometric sum bounded by
+\((1-|z_a z_b|)^{-1}\le\max(\delta_a^{-1},\delta_b^{-1})\).
+The fast terms sum to \(O(1)\). This proves \eqref{eq:variance}.
+
+\paragraph{Resolved amplitude.}
+Write \(u_j=e^{-\ii\theta_j}\). The rank-one renewal equation gives the
+first-return generating function \(1-1/\sum_j p_j/(1-yu_j)\)
+~\cite{grunbaum,fluct}. The contribution of a simple nonzero compression
+eigenvalue to \(\varphi_n\) for \(n\ge2\) is \(A_a z_a^{n-2}\), with
+\[
+ A_a=\left[\sum_j\frac{p_j}{(z_a-u_j)^2}\right]^{-1}.
+\]
+This follows by taking the residue at \(y=1/z_a\) and using the secular
+equation. The remaining amplitude is \(O(r^{n-2})\) by the fast-block
+bound. At \(z_0=e^{-\ii\psi_a}\) the sum in brackets equals
+\(z_0^{-2}(1/2-1/\Gamma_a)\), since \(L(\psi_a)=0\).
+Moving \(z_0\) by \(O(g_a^2)\) changes the sum by \(O(g_a^{-1})\).
+Thus \(A_a=-z_0^2\Gamma_a[1+O(g_a)]\). In the power \(z_a^{n-2}\)
+the exponent error from Lemma~\ref{lem:pole} is \(O(n g_a^3)\).
+After multiplication by \(n\), the absolute error from this pole is
+bounded by a constant times
+\(g_a(n\Gamma_a)(1+n\Gamma_a)e^{-c n\Gamma_a}\).
+It tends to zero along every joint limit. This proves \eqref{eq:wave}
+and completes Theorem~\ref{thm:main}.
+
+\section{Linear splitting and a conditional interference signal}
+Suppose angles in a cluster vary as \(\theta_j=\theta_c+\epsilon h_j\)
+with distinct \(h_j\), and the detector weights are fixed. Spectator or
+other cluster angles tend to different limits. The leading real frequency
+\(y_a\) in each slope gap and its rate coefficient \(\gamma_a\) are
+\begin{equation}
+ \sum_{j\in c}\frac{p_j}{h_j-y_a}=0,\qquad
+ \gamma_a=\left[\sum_{j\in c}\frac{p_j}{(h_j-y_a)^2}\right]^{-1},
+ \qquad \Gamma_a\sim\epsilon^2\gamma_a .
+ \label{eq:linear}
+\end{equation}
+The weights here are those of the full detector. Expansion of
+\eqref{eq:angular} gives \(\psi_a=\theta_c+\epsilon y_a+O(\epsilon^2)\).
+For resolving individual counts with spectators, using \(\psi_a\) from
+\eqref{eq:angular} keeps the \(O(\epsilon^2)\) frequency shift that can
+accumulate an order-one phase over the window. On setting
+\(t=T\epsilon^2\), the limiting means in \eqref{eq:R}--\eqref{eq:K}
+use \(x_a=t\gamma_a\).
+
+For a single, linearly split quartet with no spectators, a common
+eigenphase can be removed. There is an explicit fringe even in the
+conditional mean. Uniformly for \(t\) in compact subsets of \((0,\infty)\),
+\begin{align}
+ R_T={}&4-\sum_a e^{-\gamma_a t}+O(\epsilon^2),\nonumber\\
+ K_T={}&4-\sum_a(1+\gamma_a t)e^{-\gamma_a t}\nonumber\\
+ &+2\epsilon t\sum_{a<b}
+   \gamma_a\gamma_b e^{-(\gamma_a+\gamma_b)t/2}
+   \frac{\sin[T\epsilon(y_a-y_b)]}{y_a-y_b}
+   +O(\epsilon^2).
+ \label{eq:fringe}
+\end{align}
+To obtain the correction, label the branches analytically in \(\epsilon\)
+by their simple slope roots in \eqref{eq:linear}. The implicit function
+theorem applies after removing the common factor \(1/\epsilon\) from
+the secular equation. Complex conjugation under \(\epsilon\mapsto-\epsilon\)
+gives an even log modulus and an odd argument. Hence
+\(-\log|z_a|^2=\gamma_a\epsilon^2+O(\epsilon^4)\),
+\(\arg z_a=-\epsilon y_a+O(\epsilon^3)\), and
+\(|A_a|^2=\gamma_a^2\epsilon^4[1+O(\epsilon^2)]\).
+Put \(z_{ab}=z_a\overline z_b\). Summing the squared amplitude exactly
+over \(n>T\) gives
+\[
+ S_T=\sum_{a,b}\frac{A_a\overline A_b\,z_{ab}^{T-1}}{1-z_{ab}},\qquad
+ G_{T-1}=\sum_{a,b}\frac{A_a\overline A_b\,z_{ab}^{T-1}}{(1-z_{ab})^2}.
+\]
+For \(a\ne b\), \(1-z_{ab}=\ii\epsilon(y_a-y_b)+O(\epsilon^2)\).
+The mixed terms of \(G_{T-1}\) are \(O(\epsilon^2)\). In \(T S_T\) the
+conjugate pair instead yields minus the sine term of \eqref{eq:fringe}.
+Equation~\eqref{eq:means} gives the stated result.
+
+\paragraph{Four equal weights.}
+For \(p_j=1/4\) and \(h_j=-3,-1,1,3\), the slope roots are the stationary
+points of \((y^2-1)(y^2-9)\). They are \(-\sqrt5,0,\sqrt5\), with rates
+\(8/5,9/5,8/5\). Thus the restart profile is
+\begin{equation}
+ R_T=4-2e^{-8t/5}-e^{-9t/5}+O(\epsilon^2).
+ \label{eq:sym}
+\end{equation}
+The half widths at mean \(5/2\) are \(0.64524894/\sqrt T\) for restart
+and \(1.00404888/\sqrt T\) for conditioning, to leading order.
+They follow from the unique midpoint of each strictly increasing
+limiting profile. At \(n\epsilon^2=t_n=O(1)\) bounded away from zero
+the count-resolved law becomes
+\[
+ \frac{F_n}{\epsilon^4}=
+ \left[\tfrac95 e^{-9t_n/10}+
+       \tfrac{16}{5}e^{-4t_n/5}\cos(\sqrt5\,n\epsilon)\right]^2+o(1).
+\]
+The squared amplitude contains both the adjacent-mode beat frequency
+\(\sqrt5\,|\epsilon|\) and the outer-mode beat frequency \(2\sqrt5\,|\epsilon|\).
+
+\begin{center}
+\includegraphics[width=\linewidth]{figures/return_profiles.pdf}
+\parbox{.98\linewidth}{\small\textbf{Figure 1.} (a) Limiting means for the
+equal-weight quartet. Circles give exact results at \(T=256\).
+(b) The three-mode interference signal at \(\epsilon=0.03\). Circles
+give the exact first-detection probability every fifth attempt.}
+\end{center}
+
+\paragraph{Two systems with the same variance scale.}
+Equation~\eqref{eq:variance} constrains one combination of the three
+rates. To realize prescribed positive rates, use a Hermitian slope
+matrix with detector as the first basis vector. Put \(y_1,y_2,y_3\)
+on its dark-block diagonal and couple the detector to those vectors
+by \(\sqrt{\gamma_a}\). If \(v_a\) is the corresponding dark basis
+vector, \((H-y_a)v_a=\sqrt{\gamma_a}\,d\), which gives
+\eqref{eq:linear} in the eigenbasis of \(H\). Distinct \(y_a\) and
+positive couplings make \(d\) cyclic. For example, the rate triples
+\((1,1,1)\) and \((1/2,2,2)\) both give
+\(\lim\epsilon^2\operatorname{Var}N=6\). Their limiting \(R_T\)
+at \(t=1\) equals \(2.896362\) and \(3.122799\), respectively.
+Thus matching the leading untruncated variance permits distinct
+finite-window return profiles.
+
+\section{Two widths inside one four-phase resonance}
+Take equal weights and the controllable angles
+\begin{equation}
+ (-\epsilon-\epsilon^2,\ -\epsilon+\epsilon^2,\
+      \epsilon-\epsilon^2,\ \epsilon+\epsilon^2),\qquad \epsilon>0 .
+ \label{eq:nested}
+\end{equation}
+All four coincide at zero. The central gap root is exactly zero by
+symmetry, giving \(\Gamma_{\rm mid}\sim\epsilon^2\).
+The two outer gaps have length \(2\epsilon^2\). In either gap, after
+rescaling about its pair center by \(\epsilon^2\), the two local charges
+of weight \(1/4\) dominate the others. The local root tends to the
+midpoint and \(\Gamma_{\rm out}\sim2\epsilon^4\). Equation~\eqref{eq:R}
+therefore gives the joint law
+\begin{equation}
+ R_T=4-e^{-T\epsilon^2}-2e^{-2T\epsilon^4}+o(1).
+ \label{eq:hier}
+\end{equation}
+The replacements by the leading rates are uniform over joint limits,
+since a vanishing relative rate error gives a vanishing absolute error
+in each exponential. In the interval \(T\epsilon^2\gg1\) and
+\(T\epsilon^4\ll1\), \(R_T\) tends to 2. The conditional mean has the
+same plateau. At the midpoint of the entire restart dip, \(R_T=5/2\),
+the central mode is already resolved. The outer pair fixes the half width
+\begin{equation}
+ |\epsilon|_{1/2}\sim
+    \left(\frac{\log(4/3)}{2T}\right)^{1/4}
+    =0.61584398\,T^{-1/4}.
+ \label{eq:hierwidth}
+\end{equation}
+Continuity and the strict crossing of the limiting curve in
+\(T\epsilon^4\) give existence and this scale for a near-resonant
+half-depth crossing. An inner change by one unit still occurs at
+\(T^{-1/2}\). This example describes a path with quadratically split
+pairs. Varying only the sampling period of one fixed Hamiltonian splits
+distinct coalescing energies linearly and gives the \(T^{-1/2}\) law.
+
+\begin{center}
+\includegraphics[width=\linewidth]{figures/nested_widths.pdf}
+\parbox{.98\linewidth}{\small\textbf{Figure 2.} (a) Exact restart means
+(circles) and Eq.~\eqref{eq:hier} (lines). Increasing \(T\) separates
+the two rises from 1 to 2 and from 2 to 4. (b) Half widths measured by
+solving the exact finite-window equation \(R_T=5/2\) and the predicted
+asymptotes for the two detuning paths.}
+\end{center}
+
+\section{Inferring the three decay rates}
+For a linear splitting choose a fixed \(t_0>0\). The restarted means at
+three successive window lengths contain the three unordered rates.
+Indeed, in the scaling limit the deficits \(m_k=w-R(k t_0)\),
+\(k=1,2,3\), are the first three power sums of \(v_a=e^{-t_0\gamma_a}\),
+where \(R(t)\) denotes the limiting restart profile. Newton's identities
+give the \(v_a\) as the roots, with multiplicity, of
+\[
+ v^3-m_1 v^2+\tfrac12(m_1^2-m_2)v
+ -\tfrac16(m_1^3-3m_1m_2+2m_3)=0 .
+\]
+The rates follow as \(-\log(v_a)/t_0\). This inversion assumes known
+\(w\) and population means. Nearly repeated roots are sensitive to
+measurement errors. For a four-level example with rates \(0.4,1.2,2.5\),
+the exact finite-window means at \(T,2T,3T\), \(T=16\,384\),
+\(T\epsilon^2=0.6\), return \(0.39995,1.20040,2.49966\).
+
+The sampling cost of each mean follows from the same survival sum.
+Write \(Y_T\) for the total count with restart, and \(X=\min(N,T)\)
+for the cost of the first run. Then
+\(\E Y_T^2=(\E X^2+2T S_T R_T)/(1-S_T)\).
+Since \(\E X^2=\sum_{n<T}(2n+1)S_n\), summation of
+\eqref{eq:telescope} gives
+\(\sum_{n=1}^{T-1}n S_n=\sum_{j=0}^{T-2}G_j-(T-1)G_{T-1}\).
+For each slow mode the first sum, divided by \(T\), equals its
+geometric-sum profile \((1-e^{-x_a})/x_a\) up to a vanishing absolute
+error. The averaged fast contribution tends to zero, and the mixed
+slow coefficients vanish as in Section~3. Consequently
+\[
+ \frac{\operatorname{Var}Y_T}{T}
+   =2\sum_a\frac{1-(1+x_a)e^{-x_a}}{x_a}+o(1),
+\]
+with continuous value zero for the summand at \(x_a=0\).
+At \(T\epsilon^2=1\) in the symmetric quartet this coefficient is
+\(1.78452\). The number of independent repetitions therefore grows in
+proportion to \(T\) for a fixed standard error of the sample restart mean
+in this regime.
+
+\paragraph{Reproducibility and scope.}
+The code compares the compressed-unitary identities with projected-state
+iteration and scalar quantum renewal, tests all three spectral partitions
+with unequal detector weights, and checks a limiting fast block with a
+Jordan eigenvalue. A 75-decimal-digit calculation sums the original
+full-space conditional density matrices by binary composition. This
+also tests the nested regime at \(T=12\,345\,679\,012\).
+The theory assumes a closed finite system, rank-one projective detection,
+and positive limiting weights for the participating levels. Simultaneously
+vanishing weights introduce a further small parameter. This unsigned
+working manuscript was developed with AI assistance and awaits independent
+peer review.
+
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{grunbaum} F. A. Grünbaum, L. Velázquez, A. H. Werner and
+R. F. Werner, Recurrence for discrete time unitary evolutions,
+\href{https://doi.org/10.1007/s00220-012-1645-2}{Commun. Math. Phys.
+\textbf{320}, 543--569 (2013)}.
+\bibitem{sinkovicz} P. Sinkovicz, Z. Kurucz, T. Kiss and J. K. Asbóth,
+Quantized recurrence time in unital iterated open quantum dynamics,
+\href{https://doi.org/10.1103/PhysRevA.91.042108}{Phys. Rev. A
+\textbf{91}, 042108 (2015)}.
+\bibitem{restart} R. Yin, Q. Wang, S. Tornow and E. Barkai, Restart
+uncertainty relation for monitored quantum dynamics,
+\href{https://doi.org/10.1073/pnas.2402912121}{Proc. Natl. Acad. Sci.
+USA \textbf{122}, e2402912121 (2025)}.
+\bibitem{resonances} R. Yin, Q. Wang, S. Tornow and E. Barkai,
+Resonances of recurrence time of monitored quantum walks,
+\href{https://doi.org/10.1063/5.0265944}{J. Chem. Phys. \textbf{162},
+244114 (2025)}, Sec.~IX.
+\bibitem{fluct} R. Yin, K. Ziegler, F. Thiel and E. Barkai, Large
+fluctuations of the first detected quantum return time,
+\href{https://doi.org/10.1103/PhysRevResearch.1.033086}{Phys. Rev. Research
+\textbf{1}, 033086 (2019)}.
+\bibitem{zeno} F. Thiel and D. A. Kessler, Non-Hermitian and Zeno limit
+of quantum systems under rapid measurements,
+\href{https://doi.org/10.1103/PhysRevA.102.012218}{Phys. Rev. A
+\textbf{102}, 012218 (2020)}.
+\bibitem{interference} Q. Wang, R. Yin and E. Barkai, Temporal interference
+from topological transitions in monitored quantum dynamics,
+\href{https://arxiv.org/abs/2607.27045v2}{arXiv:2607.27045v2 (2026)}.
+\bibitem{simon} B. Simon, Rank one perturbations and the zeros of
+paraorthogonal polynomials on the unit circle,
+\href{https://arxiv.org/abs/math/0606037}{arXiv:math/0606037 (2006)}.
+\end{thebibliography}
+\end{document}

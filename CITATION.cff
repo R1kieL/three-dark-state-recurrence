@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+type: software
+title: "Finite-window quantum recurrence near a three-dark-state resonance (verification code)"
+message: >-
+  Cite this record for the verification code maintained by R1kieL.
+  The unsigned working manuscript has a title-first entry in CITATION.bib.
+authors:
+  - name: R1kieL
+    website: "https://github.com/R1kieL"
+version: "0.1"
+date-released: "2026-12-08"
+repository-code: "https://github.com/R1kieL/three-dark-state-recurrence"
+url: "https://github.com/R1kieL/three-dark-state-recurrence/tree/v0.1"
+license: MIT
+keywords:
+  - "quantum recurrence"
+  - "projective measurement"
+  - "dark states"
+abstract: >-
+  AI-assisted verification and figure-generation code for the accompanying
+  working manuscript. R1kieL maintains the repository.
