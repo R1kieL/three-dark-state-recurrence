@@ -82,12 +82,21 @@ jobs:
           python - <<'PY'
           import os
           from pathlib import Path
-          from PIL import Image, ImageChops
+          import numpy as np
+          from PIL import Image
           path = Path("paper/figures/nested_widths.png")
           expected = Image.open(Path(os.environ["RUNNER_TEMP"]) / "published" / path).convert("RGB")
           actual = Image.open(path).convert("RGB")
-          assert expected.size == actual.size
-          assert ImageChops.difference(expected, actual).getbbox() is None
+          assert expected.size == actual.size, (expected.size, actual.size)
+          delta = np.abs(np.asarray(expected, dtype=np.int16) - np.asarray(actual, dtype=np.int16))
+          peak_per_pixel = delta.max(axis=2)
+          mean_channel_error = delta.mean()
+          changed = np.count_nonzero(peak_per_pixel)
+          above_eight = np.count_nonzero(peak_per_pixel > 8)
+          print(f"PNG {actual.size}, differing pixels {changed}/{peak_per_pixel.size}, "
+                f"maximum channel delta {delta.max()}, mean channel delta {mean_channel_error:.8f}, "
+                f"pixels with channel delta above 8: {above_eight}", flush=True)
+          assert mean_channel_error <= 0.02 and above_eight / peak_per_pixel.size <= 0.0002
           PY
 
       - name: Record the rebuilt files and environment

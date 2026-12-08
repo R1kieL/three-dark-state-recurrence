@@ -31,6 +31,8 @@ Run the script without the figure option to perform just the mathematical and nu
 
 The checks compare direct projected-state iteration, scalar quantum renewal and the finite-window matrix identity on 24 systems and 64 cutoffs. They test all three collision geometries with unequal weights, a defective fast block, the conditional-mean fringe, and the recovery of three decay rates from three mean values. A separate 75-digit full-space density calculation reaches a cutoff of 12,345,679,012 by binary composition.
 
+On GitHub Actions the rebuilt manuscript and both vector figures must match the committed text and every rendered pixel at 96 dpi. For the separate PNG preview, the workflow checks the dimensions and reports the pixel differences. It permits a mean change of 0.02 levels per 8-bit channel and at most 0.02% of pixels with a channel change greater than eight levels. The reference Windows build compares all four files byte for byte.
+
 ## Citation and licensing
 
 Cite the unsigned manuscript by title using the [manuscript BibTeX](CITATION.bib). GitHub’s **Cite this repository** provides the separate [software citation](CITATION.cff) for the verification code maintained by R1kieL. [Research portfolio](https://github.com/R1kieL)
